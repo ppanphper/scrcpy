@@ -54,8 +54,8 @@ ADB_RECONNECT_WAIT_TIMEOUT = 3.0
 ADB_COMMAND_LOCK = threading.RLock()
 DISCOVER_LOCK = threading.Lock()
 DISCOVER_MAX_NETWORKS = 4
-# 手机 Wi-Fi 省电时首包延迟可达 1 秒以上，超时过短会漏掉设备。
-DISCOVER_CONNECT_TIMEOUT = 1.5
+# 手机长时间息屏后首包可能丢失或延迟 1 秒以上；4 秒能等到 TCP 在第 1、3 秒的两次 SYN 重传。
+DISCOVER_CONNECT_TIMEOUT = 4.0
 DISCOVER_READ_TIMEOUT = 1.5
 DISCOVER_WORKERS = 256
 # 文件传输等长时间 adb 命令占用时，扫描不等它结束，只返回扫描结果。
